@@ -1,0 +1,7 @@
+const CACHE='central-karaj-doctor-dashboard-static-v1';
+const STATIC=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
+self.addEventListener('install',event=>{self.skipWaiting();event.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)).catch(()=>{}));});
+self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==CACHE)await caches.delete(key);await self.clients.claim();})());});
+async function networkFirst(request){try{const response=await fetch(request,{cache:'no-store'});if(response&&response.ok){const cache=await caches.open(CACHE);cache.put(request,response.clone());}return response;}catch(e){return (await caches.match(request))||Response.error();}}
+async function cacheFirst(request){const cached=await caches.match(request);if(cached)return cached;const response=await fetch(request);if(response&&response.ok)(await caches.open(CACHE)).put(request,response.clone());return response;}
+self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(event.request.method!=='GET')return;if(url.origin!==location.origin)return;if(url.pathname.endsWith('/data.json')||url.pathname.endsWith('/index.html')||url.pathname==='/'||event.request.mode==='navigate')event.respondWith(networkFirst(event.request));else event.respondWith(cacheFirst(event.request));});

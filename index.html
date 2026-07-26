@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#16233e">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="عملکرد پزشک">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" href="./icons/icon-192.png">
+  <title>سامانه عملکرد و تسویه پزشک ۱۴۰۵</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="updateToast" class="toast" role="status">اطلاعات جدید منتشر شد</div>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero__glow hero__glow--one"></div><div class="hero__glow hero__glow--two"></div>
+      <div class="hero__top">
+        <div class="brand">
+          <div class="brand__mark">✦</div>
+          <div>
+            <h1>سامانه عملکرد و تسویه پزشک</h1>
+            <p>کلینیک دامپزشکی مرکزی کرج • سال ۱۴۰۵ • بدون اطلاعات بیمار</p>
+          </div>
+        </div>
+        <div class="status-cluster">
+          <span id="syncStatus" class="status-pill"><i></i>در حال دریافت اطلاعات…</span>
+          <button id="installBtn" class="install-btn" hidden>نصب روی گوشی</button>
+        </div>
+      </div>
+      <div class="hero__meta">
+        <div><span>ماه منتخب</span><b id="heroMonth">—</b></div>
+        <div><span>تعداد خدمات</span><b id="heroRows">—</b></div>
+        <div><span>آخرین انتشار</span><b id="heroUpdated">—</b></div>
+      </div>
+    </header>
+
+    <section class="month-strip-wrap">
+      <div class="month-strip-head"><b>انتخاب ماه</b><span>با لمس ماه، گزارش همان ماه نمایش داده می‌شود</span></div>
+      <div id="months" class="month-strip"></div>
+    </section>
+
+    <main>
+      <div class="page-head">
+        <div><h2 id="pageTitle">—</h2><p id="pageSubtitle">—</p></div>
+        <div class="page-actions"><button id="refreshBtn" class="btn btn--light">به‌روزرسانی</button><button id="exportBtn" class="btn btn--dark">دانلود CSV</button></div>
+      </div>
+
+      <section id="emptyState" class="empty-state" hidden>
+        <div class="empty-icon">◷</div><h3>اطلاعات این ماه هنوز منتشر نشده است</h3><p>پس از انتشار ماه جدید، همین لینک بدون نصب مجدد به‌روزرسانی می‌شود.</p>
+      </section>
+
+      <div id="reportContent">
+        <section class="flow-title"><div><h3>مسیر محاسبه تسویه</h3><p>اعداد کامل به ریال و معادل تومان نمایش داده می‌شوند</p></div><span id="versionBadge" class="version-badge">نسخه —</span></section>
+        <section id="kpis" class="kpi-grid"></section>
+
+        <section class="content-grid">
+          <article class="card composition-card">
+            <div class="card-head"><div><h3>ترکیب مالی خدمات</h3><p>درآمد، هزینه و سود قابل تقسیم</p></div></div>
+            <div class="composition">
+              <div class="donut-box"><div id="donut" class="donut"></div><div class="donut-center"><b id="profitPercent">۰٪</b><span>حاشیه سود</span></div></div>
+              <div id="legend" class="legend"></div>
+            </div>
+          </article>
+          <article class="card settlement-card">
+            <div class="card-head"><div><h3>خلاصه تسویه پزشک</h3><p>تقسیم ۵۰٪ از سود واقعی</p></div></div>
+            <div id="settlementSteps" class="steps"></div>
+            <div class="final-payment"><span>پرداخت نهایی به پزشک</span><b id="finalPayment">—</b><small id="finalPaymentToman">—</small></div>
+          </article>
+        </section>
+
+        <section class="card details-card">
+          <div class="card-head card-head--responsive">
+            <div><h3>ریز خدمات ثبت‌شده</h3><p id="detailCount">—</p></div>
+            <div class="filters"><input id="searchInput" type="search" placeholder="جست‌وجوی خدمت یا فاکتور"><select id="dateFilter"><option value="">همه تاریخ‌ها</option></select></div>
+          </div>
+          <div id="details"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div>آخرین داده معتبر روی دستگاه ذخیره می‌شود و در قطعی موقت اینترنت قابل مشاهده است.</div>
+      <div id="footerVersion">نسخه —</div>
+    </footer>
+  </div>
+
+  <dialog id="iosDialog" class="ios-dialog"><button class="dialog-close" aria-label="بستن">×</button><h3>نصب روی آیفون</h3><p>در Safari روی Share بزنید، سپس Add to Home Screen را انتخاب کنید.</p></dialog>
+  <script src="./app.js" defer></script>
+</body>
+</html>
